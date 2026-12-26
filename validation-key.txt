@@ -1,4 +1,1 @@
-PLACEHOLDER — replace the entire contents of this file with the validation key
-shown in the Pi Developer Console for your app, then redeploy so this file is
-served at https://YOUR-DOMAIN/validation-key.txt and complete verification in
-the console. Do not add any other text: the file must contain only the key.
+319053d098f3790a2602171de854d3e11e4e54c65386c3d296434a93d0d0e0e5344944889c15473b75e02920a455942106accf3284422a26ab18b73ad5e3d5c2
