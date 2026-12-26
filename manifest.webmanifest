@@ -1,0 +1,12 @@
+{
+  "name": "TrustShield for Pi",
+  "short_name": "TrustShield",
+  "description": "Check before you trust. Report scams. Get rewarded in Pi.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b2a3c",
+  "theme_color": "#0b2a3c",
+  "icons": [
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

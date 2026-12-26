@@ -1,0 +1,1 @@
+{"description":"TrustShield for Pi — check before you trust. Report scams. Get rewarded in Pi.","engines":{"node":">=18"},"license":"MIT","name":"trustshield-for-pi","private":true,"scripts":{"start":"node server.js","test":"node --test test/*.test.js"},"version":"1.0.0"}

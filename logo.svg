@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TrustShield for Pi logo">
+  <!-- TrustShield shield mark: teal/navy, intentionally not Pi brand colors or logo. -->
+  <rect width="512" height="512" rx="96" fill="#0b2a3c"/>
+  <path d="M256 64 L400 116 V248 C400 344 336 412 256 448 C176 412 112 344 112 248 V116 Z"
+        fill="#0e7c7b"/>
+  <path d="M256 96 L368 136 V248 C368 324 318 380 256 412 C194 380 144 324 144 248 V136 Z"
+        fill="#10394f"/>
+  <path d="M196 258 L240 302 L324 206" fill="none" stroke="#14a3a2"
+        stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

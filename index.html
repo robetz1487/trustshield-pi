@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TrustShield for Pi — Check before you trust</title>
+<meta name="description" content="Check before you trust. Report scams. Get rewarded in Pi. A community trust and anti-scam layer for the Pi ecosystem.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2a3c">
+<link rel="stylesheet" href="css/styles.css">
+<!-- Official Pi SDK (the only external script). -->
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <img src="logo.svg" alt="" width="40" height="40">
+    <div>
+      <h1>TrustShield <span class="for-pi">for Pi</span></h1>
+      <p class="tagline" data-i18n="tagline">Check before you trust. Report scams. Get rewarded in Pi.</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <label class="lang-switch">
+      <span data-i18n="lang_label">Language</span>
+      <select id="lang-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="id">ID</option>
+      </select>
+    </label>
+    <button id="auth-button" class="btn btn-primary" type="button">Sign in with Pi</button>
+  </div>
+</header>
+
+<div id="demo-banner" class="banner banner-demo" hidden></div>
+<div id="sandbox-banner" class="banner banner-sandbox" hidden></div>
+
+<main>
+  <!-- CHECK -->
+  <section id="tab-check" class="tab-panel" aria-label="Check">
+    <h2 data-i18n="check_title">Check before you trust</h2>
+    <p data-i18n="check_intro"></p>
+    <p class="never-warning" data-i18n="check_never"></p>
+    <textarea id="check-input" rows="4" data-i18n-placeholder="check_placeholder"></textarea>
+    <div class="examples">
+      <span data-i18n="check_examples"></span>
+      <span id="example-buttons"></span>
+    </div>
+    <button id="check-button" class="btn btn-primary btn-block" type="button" data-i18n="check_button">Check risk</button>
+    <div id="check-result" aria-live="polite"></div>
+  </section>
+
+  <!-- DIRECTORY -->
+  <section id="tab-directory" class="tab-panel" aria-label="Directory" hidden>
+    <h2 data-i18n="dir_title">Trust directory</h2>
+    <p data-i18n="dir_intro"></p>
+    <p class="seed-label" data-i18n="dir_seed_label"></p>
+    <input id="dir-search" type="search" data-i18n-placeholder="dir_search">
+    <div class="filter-row" id="dir-filters">
+      <button type="button" data-filter="all" class="chip chip-active" data-i18n="filter_all">All</button>
+      <button type="button" data-filter="app" class="chip" data-i18n="filter_app">Apps</button>
+      <button type="button" data-filter="merchant" class="chip" data-i18n="filter_merchant">Merchants</button>
+      <button type="button" data-filter="community" class="chip" data-i18n="filter_community">Communities</button>
+    </div>
+    <div id="dir-list"></div>
+    <p class="appeal-note" data-i18n="appeal_note"></p>
+  </section>
+
+  <!-- REPORT -->
+  <section id="tab-report" class="tab-panel" aria-label="Report" hidden>
+    <h2 data-i18n="report_title">Report a scam or bug</h2>
+    <p data-i18n="report_intro"></p>
+    <p class="never-warning" data-i18n="check_never"></p>
+    <form id="report-form" novalidate>
+      <label>
+        <span data-i18n="report_category">Category</span>
+        <select id="report-category">
+          <option value="scam_site" data-i18n="cat_scam_site"></option>
+          <option value="impersonation" data-i18n="cat_impersonation"></option>
+          <option value="merchant" data-i18n="cat_merchant"></option>
+          <option value="bug" data-i18n="cat_bug"></option>
+          <option value="other" data-i18n="cat_other"></option>
+        </select>
+      </label>
+      <label>
+        <span data-i18n="report_target">Target</span>
+        <input id="report-target" type="text" maxlength="500" autocomplete="off">
+      </label>
+      <label>
+        <span data-i18n="report_desc">Description</span>
+        <textarea id="report-desc" rows="5" maxlength="4000"></textarea>
+      </label>
+      <input id="report-bounty" type="hidden" value="">
+      <button class="btn btn-primary btn-block" type="submit" data-i18n="report_submit">Submit report</button>
+      <p id="report-message" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- BOUNTIES -->
+  <section id="tab-bounties" class="tab-panel" aria-label="Bounties" hidden>
+    <h2 data-i18n="bounties_title">Security bounties</h2>
+    <p data-i18n="bounties_intro"></p>
+    <p class="seed-label" data-i18n="bounties_seed_label"></p>
+    <div id="bounty-list"></div>
+
+    <h2 data-i18n="fund_title">Support TrustShield with Pi</h2>
+    <p data-i18n="fund_intro"></p>
+    <div id="product-list"></div>
+    <p id="pay-message" aria-live="polite"></p>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="tab-profile" class="tab-panel" aria-label="Profile" hidden>
+    <h2 data-i18n="profile_title">Your profile</h2>
+    <div id="profile-summary"></div>
+    <h3 data-i18n="my_reports">My reports</h3>
+    <div id="my-reports"></div>
+
+    <h3 data-i18n="quiz_title">Real or Scam? Quiz</h3>
+    <p data-i18n="quiz_intro"></p>
+    <div id="quiz-box"></div>
+  </section>
+</main>
+
+<!-- Directory detail modal -->
+<div id="modal-backdrop" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button id="modal-report" class="btn btn-danger" type="button" data-i18n="report_this">Report this</button>
+      <button id="modal-close" class="btn" type="button" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p data-i18n="footer_disclaimer"></p>
+  <p><a href="privacy.html" data-i18n="privacy_link">Privacy policy</a></p>
+</footer>
+
+<nav class="tab-bar" aria-label="Main">
+  <button type="button" data-tab="check" class="tab-button tab-active"><span class="tab-icon">🛡</span><span data-i18n="tab_check">Check</span></button>
+  <button type="button" data-tab="directory" class="tab-button"><span class="tab-icon">📒</span><span data-i18n="tab_directory">Directory</span></button>
+  <button type="button" data-tab="report" class="tab-button"><span class="tab-icon">🚩</span><span data-i18n="tab_report">Report</span></button>
+  <button type="button" data-tab="bounties" class="tab-button"><span class="tab-icon">🎯</span><span data-i18n="tab_bounties">Bounties</span></button>
+  <button type="button" data-tab="profile" class="tab-button"><span class="tab-icon">👤</span><span data-i18n="tab_profile">Profile</span></button>
+</nav>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/risk.js"></script>
+<script src="js/data.js"></script>
+<script src="js/pi.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
